@@ -18,3 +18,10 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+# Local VSCode settings
+/.vscode/
+
+# Uploads: only folder structure, no contents
+/public/uploads/pilotos/*
+!/public/uploads/pilotos/.gitkeep

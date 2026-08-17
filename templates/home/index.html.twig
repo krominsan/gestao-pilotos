@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Início{% endblock %}
+
+{% block body %}
+    <h1>Gestão de Pilotos</h1>
+    
+    <p>Aplicação para gerir pilotos de uma equipa de corridas.</p>
+    
+    <div style="margin-top:30px;">
+        <h2>Funcionalidades</h2>
+        <ul>
+            <li>Listar pilotos</li>
+            <li>Ver detalhe de pilotos</li>
+            {% if is_granted('ROLE_USER') %}
+                <li>Criar novos pilotos</li>
+                <li>Editar pilotos existentes</li>
+                <li>Apagar pilotos</li>
+            {% else %}
+                <li><a href="{{ path('app_login') }}">Inicie sessão</a> para criar, editar ou apagar pilotos</li>
+            {% endif %}
+        </ul>
+    </div>
+    
+    <div style="margin-top:30px;">
+        <a href="{{ path('app_piloto_index') }}" style="padding:10px 20px; background:#007bff; color:white; text-decoration:none; border-radius:4px;">
+            Ver Listagem de Pilotos
+        </a>
+        
+        {% if not is_granted('ROLE_USER') %}
+            <a href="{{ path('app_register') }}" style="padding:10px 20px; background:#28a745; color:white; text-decoration:none; border-radius:4px; margin-left:10px;">
+                Criar Conta
+            </a>
+        {% endif %}
+    </div>
+{% endblock %}

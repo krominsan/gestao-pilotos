@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ piloto.nome }} - Detalhe{% endblock %}
+
+{% block body %}
+    <h1>{{ piloto.nome }}</h1>
+
+    {# REQUISITO DO ENUNCIADO: apresentar a fotografia na página de detalhe #}
+    {% if piloto.foto %}
+        <p>
+            <img src="{{ asset('uploads/pilotos/' ~ piloto.foto) }}" alt="Foto de {{ piloto.nome }}" style="max-width: 400px; border: 1px solid #ddd; border-radius: 4px;">
+        </p>
+    {% endif %}
+
+    <table border="1" cellpadding="10" style="border-collapse: collapse; margin-top: 15px;">
+        <tr><th>ID</th><td>{{ piloto.id }}</td></tr>
+        <tr><th>Nacionalidade</th><td>{{ piloto.nacionalidade }}</td></tr>
+        <tr><th>Idade</th><td>{{ piloto.idade ?? 'Não especificada' }}</td></tr>
+        <tr><th>Nº Carro</th><td>{{ piloto.numeroCarro }}</td></tr>
+        <tr><th>Categoria</th><td>{{ piloto.categoria }}</td></tr>
+        <tr><th>Equipa</th><td>{{ piloto.equipa }}</td></tr>
+        <tr><th>Pontos</th><td>{{ piloto.pontos }}</td></tr>
+        <tr>
+            <th>Estado</th>
+            <td>
+                {% if piloto.ativo %}
+                    <span style="color: green; font-weight: bold;">Ativo na equipa</span>
+                {% else %}
+                    <span style="color: red;">Inativo</span>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-top: 20px;">
+        <a href="{{ path('app_piloto_index') }}">← Voltar à listagem</a>
+        {% if is_granted('ROLE_USER') %}
+            | <a href="{{ path('app_piloto_edit', {'id': piloto.id}) }}">Editar</a>
+        {% endif %}
+    </p>
+{% endblock %}

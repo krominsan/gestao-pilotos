@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Novo Piloto{% endblock %}
+
+{% block body %}
+    <h1>Novo Piloto</h1>
+
+    {{ include('piloto/_form.html.twig') }}
+
+    <p><a href="{{ path('app_piloto_index') }}">Voltar à listagem</a></p>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pilotos{% endblock %}
+
+{% block body %}
+    <h1>Pilotos</h1>
+
+    {% for message in app.flashes('success') %}
+        <div style="background:#d4edda;color:#155724;padding:10px;margin-bottom:15px;border:1px solid #c3e6cb;">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% if is_granted('ROLE_USER') %}
+        <p>
+            <a href="{{ path('app_piloto_new') }}">+ Criar novo piloto</a>
+        </p>
+    {% endif %}
+
+    <table border="1" cellpadding="8" style="border-collapse:collapse;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Foto</th>
+                <th>Nome</th>
+                <th>Nacionalidade</th>
+                <th>Idade</th>
+                <th>Nº Carro</th>
+                <th>Categoria</th>
+                <th>Equipa</th>
+                <th>Pontos</th>
+                <th>Estado</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for piloto in pilotos %}
+            <tr>
+                <td>{{ piloto.id }}</td>
+                <td>
+                    {% if piloto.foto %}
+                        <img src="{{ asset('uploads/pilotos/' ~ piloto.foto) }}" alt="{{ piloto.nome }}" style="width:50px;height:50px;object-fit:cover;">
+                    {% else %}
+                        <span style="color:#999;">-</span>
+                    {% endif %}
+                </td>
+                <td>{{ piloto.nome }}</td>
+                <td>{{ piloto.nacionalidade }}</td>
+                <td>{{ piloto.idade ?? '-' }}</td>
+                <td>{{ piloto.numeroCarro }}</td>
+                <td>{{ piloto.categoria }}</td>
+                <td>{{ piloto.equipa }}</td>
+                <td>{{ piloto.pontos }}</td>
+                <td>{{ piloto.ativo ? 'Ativo' : 'Inativo' }}</td>
+                <td>
+                    <a href="{{ path('app_piloto_show', {'id': piloto.id}) }}">Ver</a>
+
+                    {% if is_granted('ROLE_USER') %}
+                        | <a href="{{ path('app_piloto_edit', {'id': piloto.id}) }}">Editar</a>
+                        |
+                        <form method="post" action="{{ path('app_piloto_delete', {'id': piloto.id}) }}" style="display:inline;"
+                              onsubmit="return confirm('Tem a certeza que pretende apagar o piloto {{ piloto.nome }}?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ piloto.id) }}">
+                            <button type="submit">Apagar</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="11">Sem pilotos registados.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

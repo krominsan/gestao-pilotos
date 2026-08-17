@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Registo{% endblock %}
+
+{% block body %}
+    <h1>Registo</h1>
+
+    {{ form_start(registrationForm) }}
+        <div style="margin-bottom:15px;">
+            {{ form_row(registrationForm.nome) }}
+        </div>
+        <div style="margin-bottom:15px;">
+            {{ form_row(registrationForm.email) }}
+        </div>
+        <div style="margin-bottom:15px;">
+            {{ form_row(registrationForm.plainPassword) }}
+        </div>
+        <div style="margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+            {{ form_widget(registrationForm.agreeTerms) }}
+            {{ form_label(registrationForm.agreeTerms, 'Aceito os termos e condições', {label_attr: {style: 'margin-bottom:0;'}}) }}
+        </div>
+
+        <button type="submit" style="width:100%; padding:12px; background:#2c3e50; color:white; border:none; border-radius:4px; cursor:pointer;">
+            Registar
+        </button>
+    {{ form_end(registrationForm) }}
+
+    <p style="margin-top:20px;">
+        Já tem conta? <a href="{{ path('app_login') }}">Inicie sessão</a>
+    </p>
+{% endblock %}

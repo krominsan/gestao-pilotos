@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar Piloto{% endblock %}
+
+{% block body %}
+    <h1>Editar: {{ piloto.nome }}</h1>
+
+    {% if piloto.foto %}
+        <p>Foto atual:</p>
+        <img src="{{ asset('uploads/pilotos/' ~ piloto.foto) }}" alt="{{ piloto.nome }}" style="max-width:200px;">
+    {% endif %}
+
+    {{ include('piloto/_form.html.twig') }}
+
+    <p><a href="{{ path('app_piloto_index') }}">Voltar à listagem</a></p>
+{% endblock %}
